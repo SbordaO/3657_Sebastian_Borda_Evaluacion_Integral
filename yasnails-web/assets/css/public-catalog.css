@@ -1,0 +1,12 @@
+#api-catalog { max-width: 80rem; margin: 3.5rem auto 0; padding: 3rem 1.5rem 0; border-top: 1px solid rgba(169, 79, 114, .18); }
+#api-catalog .catalog-kicker { margin: 0 0 .75rem; color: #8c7781; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+#api-catalog h2 { margin: 0; color: #49363f; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; }
+#api-catalog .catalog-description { max-width: 42rem; margin: .9rem 0 1.7rem; color: #83747c; font-size: .9rem; line-height: 1.8; }
+#api-services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+#api-services article { padding: 1.35rem; border: 1px solid rgba(169, 79, 114, .17); border-radius: 1.15rem; background: #fbf7f8; }
+#api-services article h3 { margin: 0; color: #49363f; font-family: Georgia, 'Times New Roman', serif; font-size: 1.3rem; }
+#api-services article span { display: inline-block; padding: .35rem .7rem; border-radius: 999px; background: white; color: #705661; font-size: .72rem; font-weight: 700; white-space: nowrap; }
+#api-services article p { margin: 1rem 0 0; color: #83747c; font-size: .86rem; line-height: 1.65; }
+#api-services article p:last-child { color: #49363f; font-weight: 700; }
+@media (max-width: 900px) { #api-services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { #api-catalog { padding-inline: 1.25rem; } #api-services { grid-template-columns: 1fr; } }

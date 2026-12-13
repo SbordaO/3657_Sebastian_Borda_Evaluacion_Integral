@@ -1,0 +1,39 @@
+# Credenciales
+.env
+.env*
+!.env.example
+
+# Claves privadas
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencias
+node_modules/
+vendor/
+
+# Configuraciones locales
+.vscode/
+.idea/
+
+# Archivos temporales
+*.log
+*.bak
+*.backup
+*.old
+logs/
+tmp/
+temp/
+.cache/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Entornos privados de Postman
+*.postman_environment.json
+
+# Evidencias anteriores de la PA4
+yasnails-api/evidencias/

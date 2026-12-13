@@ -1,0 +1,23 @@
+Options -Indexes
+RewriteEngine On
+
+# Proteger archivos ocultos y configuraciones privadas.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Impedir el acceso directo a archivos internos.
+<FilesMatch "(?i)\.(sql|log|ini|bak|md|json|zip|key|pem)$">
+    Require all denied
+</FilesMatch>
+
+# Proteger directorios internos del backend.
+RewriteRule ^(app|database|routes|postman|evidencias)(/|$) - [F,L,NC]
+
+# Conservar el encabezado Authorization.
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Enrutamiento de la API.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

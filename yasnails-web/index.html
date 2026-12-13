@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="es-AR" class="scroll-smooth motion-reduce:scroll-auto">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Yas Nails en Puerto Esperanza. Conocé nuestros servicios de manicura, pedicura, pestañas y belleza. Consultá por WhatsApp." />
+    <title>Yas Nails | Belleza y cuidado en Puerto Esperanza</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./output.css" />
+    <link rel="stylesheet" href="./assets/css/navigation.css" />
+</head>
+
+<body class="min-h-screen bg-background font-sans text-text-dark">
+    <a href="#contenido"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-4">Saltar
+        al contenido</a>
+
+
+<header class="yn-site-header">
+    <div class="yn-header-inner">
+
+        <!-- LOGO -->
+        <a href="#inicio" class="yn-brand">
+            <span>
+                Yas Nails<span class="yn-brand-heart"> ♡</span>
+            </span>
+            <small>Beauty · Nails · Lashes · Brows</small>
+        </a>
+
+        <!-- NAVEGACIÓN SIEMPRE VISIBLE -->
+        <nav class="yn-main-nav" aria-label="Navegación principal">
+
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="./reservar.html" class="yn-calendar-link">
+                Calendario
+            </a>
+            <a href="#sobre-yas">Sobre Yas</a>
+            <a href="#contacto">Contacto</a>
+
+        </nav>
+
+        <!-- MENÚ DE CUENTA -->
+        <details id="account-menu" class="yn-account">
+
+            <summary id="account-trigger">
+                <span id="account-name">Mi cuenta</span>
+                <span class="yn-chevron">⌄</span>
+            </summary>
+
+            <div class="yn-account-panel">
+
+                <p id="account-status">
+                    Accedé a tu cuenta de Yas Nails.
+                </p>
+
+                <a
+                    id="account-login"
+                    href="./cuenta.html"
+                >
+                    Iniciar sesión / Registrarme
+                </a>
+
+                <a
+                    id="account-profile"
+                    href="./perfil.html"
+                    hidden
+                >
+                    Mi perfil
+                </a>
+
+                <a
+                    id="account-admin"
+                    href="./admin/dashboard.html"
+                    hidden
+                >
+                    Panel administrador
+                </a>
+
+                <button
+                    id="account-logout"
+                    type="button"
+                    hidden
+                >
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+        </details>
+
+    </div>
+</header>
+
+
+    <main id="contenido">
+        <!-- Inicio: presentación y accesos al catálogo y a WhatsApp. -->
+        <section id="inicio"
+            class="mx-auto flex max-w-7xl scroll-mt-28 flex-col-reverse items-center gap-10 px-6 py-12 md:flex-row md:py-16">
+            <div class="w-full md:w-5/12">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-text-light">Tu momento de cuidado</p>
+                <h1 class="mt-5 font-serif text-5xl leading-[1.1] lg:text-6xl">Uñas que hablan<br />de vos.</h1>
+                <p class="mt-6 max-w-md text-lg leading-8 text-text-light">Manicura personalizada, diseños
+                    cuidadosamente realizados y un espacio pensado para que disfrutes cada detalle.</p>
+                <div class="mt-8 flex flex-wrap gap-3"><a href="#servicios"
+                        class="inline-flex items-center justify-center rounded-full bg-text-dark px-6 py-3 text-sm font-semibold text-white transition hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text-dark">Ver
+                        servicios</a><a
+                        href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20turnos%20disponibles."
+                        target="_blank" rel="noopener noreferrer"
+                        class="inline-block rounded-full border border-primary/40 px-4 py-2 text-xs font-semibold text-text-dark transition hover:bg-accent flex items-center px-6 py-3">Consultar
+                        por WhatsApp</a></div>
+                <p class="mt-7 text-xs text-text-light">Puerto Esperanza · Misiones · Argentina</p>
+            </div>
+            <div class="w-full md:w-7/12"><img src="images/hero-yas-raiano.jpg" alt="Manos con manicura elegante"
+                    width="1200" height="1000" fetchpriority="high"
+                    class="h-80 w-full rounded-3xl object-cover sm:h-[440px] lg:h-[500px]" /></div>
+        </section>
+        <!-- Servicios: catálogo estático con precios y consultas por cada servicio. -->
+        <section id="servicios" class="scroll-mt-24 bg-white py-16 md:py-24">
+            <div class="mx-auto max-w-7xl px-6">
+                <div class="mb-10 md:flex md:items-end md:justify-between">
+                    <div>
+                        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-text-light">Servicios</p>
+                        <h2 class="font-serif text-4xl leading-tight md:text-5xl">Todo lo que necesitás<br />en un solo
+                            lugar.</h2>
+                    </div>
+                    
+                </div>
+                <div class="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <article
+                        class="group overflow-hidden rounded-3xl border border-primary/10 bg-background transition hover:shadow-lg">
+                        <img src="images/manicura.jpg" alt="Manicura" width="800" height="500" loading="lazy"
+                            class="h-56 w-full object-cover" />
+                        <div class="p-6">
+                            <h3 class="font-serif text-2xl">Manicura</h3>
+                            <p class="mt-3 text-sm leading-6 text-text-light">Extensiones, refuerzos y cuidado de tus
+                                uñas.</p>
+                            <p class="mt-4 text-sm">Servicio principal desde <strong>$28.000 ARS</strong></p>
+                            <details class="mt-5">
+                                <summary
+                                    class="cursor-pointer rounded-lg py-2 text-sm font-semibold underline decoration-primary/50 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                                    Ver servicios y precios</summary>
+                                <div class="pt-1">
+                                    <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-wider text-text-light">
+                                        Capping</h4>
+                                    <ul class="divide-y divide-primary/15">
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Capping</span><span
+                                                    class="shrink-0 font-semibold">$28.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Capping%20%28Manicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Full set</span><span
+                                                    class="shrink-0 font-semibold">$32.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Full%20set%20%28Manicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                    </ul>
+                                    <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-wider text-text-light">
+                                        Soft Gel</h4>
+                                    <ul class="divide-y divide-primary/15">
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Soft gel</span><span
+                                                    class="shrink-0 font-semibold">$30.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Soft%20gel%20%28Manicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Full set</span><span
+                                                    class="shrink-0 font-semibold">$34.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Full%20set%20%28Manicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                    </ul>
+                                    <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-wider text-text-light">
+                                        Esculpidas</h4>
+                                    <ul class="divide-y divide-primary/15">
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Esculpidas
+                                                    N2</span><span class="shrink-0 font-semibold">$32.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Esculpidas%20N2%20%28Manicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Full set</span><span
+                                                    class="shrink-0 font-semibold">$36.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Full%20set%20%28Manicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Largo 3</span><span
+                                                    class="shrink-0 font-semibold">$34.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Largo%203%20%28Manicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                    </ul>
+                                    <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-wider text-text-light">
+                                        Retiros</h4>
+                                    <ul class="divide-y divide-primary/15">
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Semi</span><span
+                                                    class="shrink-0 font-semibold">$4.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Semi%20%28Manicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Capping</span><span
+                                                    class="shrink-0 font-semibold">$6.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Capping%20%28Manicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Soft</span><span
+                                                    class="shrink-0 font-semibold">$7.500</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Soft%20%28Manicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Esculpidas</span><span
+                                                    class="shrink-0 font-semibold">$8.500</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Esculpidas%20%28Manicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                    </ul>
+                                    <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-wider text-text-light">
+                                        Reconstrucción</h4>
+                                    <ul class="divide-y divide-primary/15">
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Soft</span><span
+                                                    class="shrink-0 font-semibold">$3.500</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Soft%20%28Manicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Esculpido</span><span
+                                                    class="shrink-0 font-semibold">$4.500</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Esculpido%20%28Manicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
+                    <article
+                        class="group overflow-hidden rounded-3xl border border-primary/10 bg-background transition hover:shadow-lg">
+                        <img src="images/pedicura.jpg" alt="Pedicura" width="800" height="500" loading="lazy"
+                            class="h-56 w-full object-cover" />
+                        <div class="p-6">
+                            <h3 class="font-serif text-2xl">Pedicura</h3>
+                            <p class="mt-3 text-sm leading-6 text-text-light">Podología estética, cuidado y belleza para
+                                tus pies.</p>
+                            <p class="mt-4 text-sm">Desde <strong>$18.000 ARS</strong></p>
+                            <details class="mt-5">
+                                <summary
+                                    class="cursor-pointer rounded-lg py-2 text-sm font-semibold underline decoration-primary/50 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                                    Ver servicios y precios</summary>
+                                <div class="pt-1">
+                                    <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-wider text-text-light">
+                                        Pedicura</h4>
+                                    <ul class="divide-y divide-primary/15">
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Semis liso</span><span
+                                                    class="shrink-0 font-semibold">$18.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Semis%20liso%20%28Pedicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Semis con
+                                                    diseño</span><span class="shrink-0 font-semibold">$20.000</span>
+                                            </div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Semis%20con%20dise%C3%B1o%20%28Pedicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Spa de
+                                                    pies</span><span class="shrink-0 font-semibold">$18.000</span></div>
+                                            <a href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Spa%20de%20pies%20%28Pedicura%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
+                    <article
+                        class="group overflow-hidden rounded-3xl border border-primary/10 bg-background transition hover:shadow-lg">
+                        <img src="images/pestanias.jpg" alt="Pestañas" width="800" height="500" loading="lazy"
+                            class="h-56 w-full object-cover" />
+                        <div class="p-6">
+                            <h3 class="font-serif text-2xl">Pestañas</h3>
+                            <p class="mt-3 text-sm leading-6 text-text-light">Extensiones y estilos para realzar tu
+                                mirada.</p>
+                            <p class="mt-4 text-sm">Servicio principal desde <strong>$25.000 ARS</strong></p>
+                            <details class="mt-5">
+                                <summary
+                                    class="cursor-pointer rounded-lg py-2 text-sm font-semibold underline decoration-primary/50 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                                    Ver servicios y precios</summary>
+                                <div class="pt-1">
+                                    <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-wider text-text-light">
+                                        Pestañas</h4>
+                                    <ul class="divide-y divide-primary/15">
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Clásicas</span><span
+                                                    class="shrink-0 font-semibold">$25.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Cl%C3%A1sicas%20%28Pesta%C3%B1as%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>2D</span><span
+                                                    class="shrink-0 font-semibold">$25.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%202D%20%28Pesta%C3%B1as%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>3D</span><span
+                                                    class="shrink-0 font-semibold">$26.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%203D%20%28Pesta%C3%B1as%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>4D</span><span
+                                                    class="shrink-0 font-semibold">$27.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%204D%20%28Pesta%C3%B1as%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>5D</span><span
+                                                    class="shrink-0 font-semibold">$28.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%205D%20%28Pesta%C3%B1as%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>6D</span><span
+                                                    class="shrink-0 font-semibold">$29.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%206D%20%28Pesta%C3%B1as%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Foxy</span><span
+                                                    class="shrink-0 font-semibold">$27.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Foxy%20%28Pesta%C3%B1as%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Retiro</span><span
+                                                    class="shrink-0 font-semibold">$5.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Retiro%20%28Pesta%C3%B1as%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
+                    <article
+                        class="group overflow-hidden rounded-3xl border border-primary/10 bg-background transition hover:shadow-lg">
+                        <img src="images/depila.jpg" alt="Depilación &amp; Brows" width="800" height="500"
+                            loading="lazy" class="h-56 w-full object-cover" />
+                        <div class="p-6">
+                            <h3 class="font-serif text-2xl">Depilación &amp; Brows</h3>
+                            <p class="mt-3 text-sm leading-6 text-text-light">Diseño de cejas y servicios de depilación
+                                para rostro y cuerpo.</p>
+                            <p class="mt-4 text-sm">Desde <strong>$6.000 ARS</strong></p>
+                            <details class="mt-5">
+                                <summary
+                                    class="cursor-pointer rounded-lg py-2 text-sm font-semibold underline decoration-primary/50 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                                    Ver servicios y precios</summary>
+                                <div class="pt-1">
+                                    <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-wider text-text-light">
+                                        Depilación</h4>
+                                    <ul class="divide-y divide-primary/15">
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Diseño, depilación de
+                                                    cejas y henna</span><span
+                                                    class="shrink-0 font-semibold">$17.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Dise%C3%B1o%2C%20depilaci%C3%B3n%20de%20cejas%20y%20henna%20%28Depilaci%C3%B3n%20%26%20Brows%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Cejas</span><span
+                                                    class="shrink-0 font-semibold">$12.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Cejas%20%28Depilaci%C3%B3n%20%26%20Brows%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Pierna
+                                                    completa</span><span class="shrink-0 font-semibold">$16.000</span>
+                                            </div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Pierna%20completa%20%28Depilaci%C3%B3n%20%26%20Brows%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Media
+                                                    pierna</span><span class="shrink-0 font-semibold">$12.000</span>
+                                            </div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Media%20pierna%20%28Depilaci%C3%B3n%20%26%20Brows%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Cavado + tiro de
+                                                    cola</span><span class="shrink-0 font-semibold">$15.000</span></div>
+                                            <a href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Cavado%20%2B%20tiro%20de%20cola%20%28Depilaci%C3%B3n%20%26%20Brows%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Espalda</span><span
+                                                    class="shrink-0 font-semibold">$16.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Espalda%20%28Depilaci%C3%B3n%20%26%20Brows%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Línea alba</span><span
+                                                    class="shrink-0 font-semibold">$6.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20L%C3%ADnea%20alba%20%28Depilaci%C3%B3n%20%26%20Brows%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Axilas</span><span
+                                                    class="shrink-0 font-semibold">$12.500</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Axilas%20%28Depilaci%C3%B3n%20%26%20Brows%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Brazos</span><span
+                                                    class="shrink-0 font-semibold">$14.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Brazos%20%28Depilaci%C3%B3n%20%26%20Brows%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Bozo</span><span
+                                                    class="shrink-0 font-semibold">$7.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Bozo%20%28Depilaci%C3%B3n%20%26%20Brows%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Rostro</span><span
+                                                    class="shrink-0 font-semibold">$10.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Rostro%20%28Depilaci%C3%B3n%20%26%20Brows%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
+                    <article
+                        class="group overflow-hidden rounded-3xl border border-primary/10 bg-background transition hover:shadow-lg">
+                        <img src="images/bienestar.svg" alt="Masoterapia" width="800" height="500" loading="lazy"
+                            class="h-56 w-full object-cover" />
+                        <div class="p-6">
+                            <h3 class="font-serif text-2xl">Masoterapia</h3>
+                            <p class="mt-3 text-sm leading-6 text-text-light">Masajes y tratamientos pensados para
+                                relajación y bienestar.</p>
+                            <p class="mt-4 text-sm">Desde <strong>$20.000 ARS</strong></p>
+                            <details class="mt-5">
+                                <summary
+                                    class="cursor-pointer rounded-lg py-2 text-sm font-semibold underline decoration-primary/50 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                                    Ver servicios y precios</summary>
+                                <div class="pt-1">
+                                    <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-wider text-text-light">
+                                        Masajes</h4>
+                                    <ul class="divide-y divide-primary/15">
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Relajantes</span><span
+                                                    class="shrink-0 font-semibold">$20.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Relajantes%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Drenajes
+                                                    linfáticos</span><span class="shrink-0 font-semibold">$23.000</span>
+                                            </div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Drenajes%20linf%C3%A1ticos%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm">
+                                                <span>Descontracturantes</span><span
+                                                    class="shrink-0 font-semibold">$25.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Descontracturantes%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Reductores</span><span
+                                                    class="shrink-0 font-semibold">$24.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Reductores%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                    </ul>
+                                    <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-wider text-text-light">
+                                        Terapéuticos</h4>
+                                    <ul class="divide-y divide-primary/15">
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Lumbalgia</span><span
+                                                    class="shrink-0 font-semibold">Consultar</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Lumbalgia%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Ciatalgia</span><span
+                                                    class="shrink-0 font-semibold">Consultar</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Ciatalgia%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Dorsalgia</span><span
+                                                    class="shrink-0 font-semibold">Consultar</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Dorsalgia%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                    </ul>
+                                    <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-wider text-text-light">
+                                        Tratamientos</h4>
+                                    <ul class="divide-y divide-primary/15">
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Cavitación</span><span
+                                                    class="shrink-0 font-semibold">$25.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Cavitaci%C3%B3n%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm">
+                                                <span>Radiofrecuencia</span><span
+                                                    class="shrink-0 font-semibold">$25.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Radiofrecuencia%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Electrodos</span><span
+                                                    class="shrink-0 font-semibold">$25.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Electrodos%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Piedras
+                                                    calientes</span><span
+                                                    class="shrink-0 font-semibold">Consultar</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Piedras%20calientes%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Pindas</span><span
+                                                    class="shrink-0 font-semibold">Consultar</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Pindas%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Ventosas</span><span
+                                                    class="shrink-0 font-semibold">Consultar</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Ventosas%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>P.E.F.E
+                                                    (celulitis)</span><span
+                                                    class="shrink-0 font-semibold">Consultar</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20P.E.F.E%20%28celulitis%29%20%28Masoterapia%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
+                    <article
+                        class="group overflow-hidden rounded-3xl border border-primary/10 bg-background transition hover:shadow-lg">
+                        <img src="images/make_up.jpg" alt="Make Up" width="800" height="500" loading="lazy"
+                            class="h-56 w-full object-cover" />
+                        <div class="p-6">
+                            <h3 class="font-serif text-2xl">Make Up</h3>
+                            <p class="mt-3 text-sm leading-6 text-text-light">Maquillaje adaptado a tu estilo y a cada
+                                ocasión.</p>
+                            <p class="mt-4 text-sm">Servicio principal desde <strong>$30.000 ARS</strong></p>
+                            <details class="mt-5">
+                                <summary
+                                    class="cursor-pointer rounded-lg py-2 text-sm font-semibold underline decoration-primary/50 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                                    Ver servicios y precios</summary>
+                                <div class="pt-1">
+                                    <h4 class="mt-5 mb-2 text-xs font-bold uppercase tracking-wider text-text-light">
+                                        Make Up</h4>
+                                    <ul class="divide-y divide-primary/15">
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Social</span><span
+                                                    class="shrink-0 font-semibold">$35.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Social%20%28Make%20Up%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Novias</span><span
+                                                    class="shrink-0 font-semibold">$70.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Novias%20%28Make%20Up%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm">
+                                                <span>Quinceañera</span><span
+                                                    class="shrink-0 font-semibold">$70.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Quincea%C3%B1era%20%28Make%20Up%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Egresadas</span><span
+                                                    class="shrink-0 font-semibold">$60.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Egresadas%20%28Make%20Up%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Artístico</span><span
+                                                    class="shrink-0 font-semibold">$30.000</span></div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Art%C3%ADstico%20%28Make%20Up%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Prueba de
+                                                    maquillaje</span><span class="shrink-0 font-semibold">$35.000</span>
+                                            </div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Prueba%20de%20maquillaje%20%28Make%20Up%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                        <li class="py-3">
+                                            <div class="flex justify-between gap-4 text-sm"><span>Limpieza
+                                                    facial</span><span class="shrink-0 font-semibold">$15.000</span>
+                                            </div><a
+                                                href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20consultar%20por%20Limpieza%20facial%20%28Make%20Up%29."
+                                                target="_blank" rel="noopener noreferrer"
+                                                class="mt-1 inline-block text-xs underline underline-offset-4 hover:text-primary-hover">Consultar
+                                                este servicio</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </details>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- Estilos: referencias visuales del catálogo, sin sección Trabajos inactiva. -->
+        <section id="estilos" class="mx-auto max-w-7xl scroll-mt-24 px-6 py-16">
+            <p class="mb-3 text-xs uppercase tracking-widest text-text-light">Inspirate</p>
+            <h2 class="mb-8 font-serif text-3xl">Estilos para cada ocasión</h2>
+            <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+                <figure><img src="images/trabajo_nude.jpg" alt="Uñas estilo Nude" width="400" height="320"
+                        loading="lazy" class="h-40 w-full rounded-2xl object-cover transition hover:scale-[1.02]" />
+                    <figcaption class="mt-3 text-sm font-medium">Nude</figcaption>
+                </figure>
+                <figure><img src="images/trabajo_french.jpg" alt="Uñas estilo French" width="400" height="320"
+                        loading="lazy" class="h-40 w-full rounded-2xl object-cover transition hover:scale-[1.02]" />
+                    <figcaption class="mt-3 text-sm font-medium">French</figcaption>
+                </figure>
+                <figure><img src="images/trabajo_nailart.jpg" alt="Uñas estilo Nail Art" width="400" height="320"
+                        loading="lazy" class="h-40 w-full rounded-2xl object-cover transition hover:scale-[1.02]" />
+                    <figcaption class="mt-3 text-sm font-medium">Nail Art</figcaption>
+                </figure>
+                <figure><img src="images/trabajo_elegante.jpg" alt="Uñas estilo Elegantes" width="400" height="320"
+                        loading="lazy" class="h-40 w-full rounded-2xl object-cover transition hover:scale-[1.02]" />
+                    <figcaption class="mt-3 text-sm font-medium">Elegantes</figcaption>
+                </figure>
+                <figure><img src="images/trabajo_minimalista.jpg" alt="Uñas estilo Minimalistas" width="400"
+                        height="320" loading="lazy"
+                        class="h-40 w-full rounded-2xl object-cover transition hover:scale-[1.02]" />
+                    <figcaption class="mt-3 text-sm font-medium">Minimalistas</figcaption>
+                </figure>
+            </div>
+        </section>
+        <!-- Sobre Yas: presentación del negocio y de su responsable. -->
+        <section id="sobre-yas"
+            class="mx-auto grid max-w-7xl scroll-mt-24 items-center gap-10 px-6 py-16 md:grid-cols-2 md:gap-16"><img
+                src="images/sobremi.jpg" alt="Yas Raiano, responsable de Yas Nails" width="800" height="1000"
+                loading="lazy" class="h-[440px] w-full rounded-3xl object-cover md:h-[520px]" />
+            <div>
+                <p class="mb-4 text-xs uppercase tracking-widest text-text-light">Conocé a Yas</p>
+                <h2 class="font-serif text-4xl leading-tight">Belleza, cuidado<br />y un momento para vos.</h2>
+                <p class="mt-6 leading-8 text-text-light">Hola, soy Yas. Me apasiona el mundo de la belleza y el cuidado
+                    personal, y disfruto poder ayudar a que cada persona se sienta más segura, cuidada y hermosa.</p>
+                <p class="mt-4 leading-8 text-text-light">Con aprendizaje, práctica y mucha dedicación fui incorporando
+                    diferentes servicios para crear una experiencia cada vez más completa.</p>
+                <div class="mt-6 flex flex-wrap gap-2"><span
+                        class="rounded-full border border-primary/30 bg-white px-4 py-2 text-xs">Manicura</span><span
+                        class="rounded-full border border-primary/30 bg-white px-4 py-2 text-xs">Spa de pies</span><span
+                        class="rounded-full border border-primary/30 bg-white px-4 py-2 text-xs">Lashista</span><span
+                        class="rounded-full border border-primary/30 bg-white px-4 py-2 text-xs">Brows</span><span
+                        class="rounded-full border border-primary/30 bg-white px-4 py-2 text-xs">Make Up</span></div>
+                <p class="mt-7 font-serif text-xl italic leading-8">“Quiero crear un espacio donde cada persona pueda
+                    venir a cuidarse, relajarse y regalarse un momento para sí misma.”</p>
+                <p class="mt-4 text-sm font-medium">Yas Raiano</p>
+            </div>
+        </section>
+        <!-- Asesoramiento: consulta directa para elegir un servicio. -->
+        <section id="asesoramiento" class="mx-auto max-w-7xl px-6 py-10">
+            <div class="grid overflow-hidden rounded-3xl bg-accent md:grid-cols-2"><img src="images/asesoria.jpg"
+                    alt="Detalle de un servicio de manicura" width="800" height="700" loading="lazy"
+                    class="h-64 w-full object-cover md:h-full" />
+                <div class="p-8 md:p-12">
+                    <p class="mb-3 text-sm italic text-text-light">¿No sabés qué servicio elegir?</p>
+                    <h2 class="mb-7 font-serif text-3xl leading-snug">Contanos qué estás buscando y te ayudamos a
+                        encontrar la opción ideal para vos.</h2><a
+                        href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20asesorarme%20sobre%20qu%C3%A9%20servicio%20ser%C3%ADa%20ideal%20para%20m%C3%AD."
+                        target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center rounded-full bg-text-dark px-6 py-3 text-sm font-semibold text-white transition hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text-dark">Consultar
+                        por WhatsApp</a>
+                </div>
+            </div>
+        </section>
+        <!-- Contacto: horarios, dirección, redes y medios de pago informativos. -->
+        <section id="contacto" class="mx-auto max-w-7xl scroll-mt-24 px-6 py-16">
+            <p class="mb-3 text-xs uppercase tracking-widest text-text-light">Contacto</p>
+            <h2 class="mb-9 font-serif text-3xl">Estamos para ayudarte</h2>
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <div>
+                    <h3 class="mb-3 font-semibold">Horarios de atención</h3>
+                    <p class="text-sm leading-7 text-text-light">Lunes a sábado<br />09:00 a 20:00<br />Consultá
+                        disponibilidad de turnos.</p>
+                </div>
+                <div>
+                    <h3 class="mb-3 font-semibold">Ubicación</h3>
+                    <address class="mb-4 text-sm leading-7 text-text-light not-italic">C. Jamaica 45<br />Puerto
+                        Esperanza, Misiones<br />Argentina</address><a
+                        href="https://maps.app.goo.gl/4x42fDccCyCb6QJ87?g_st=iw" target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-block rounded-full border border-primary/40 px-4 py-2 text-xs font-semibold text-text-dark transition hover:bg-accent">Cómo
+                        llegar</a>
+                </div>
+                <div>
+                    <h3 class="mb-3 font-semibold">Hablemos</h3><a href="https://www.instagram.com/yass._.nails/"
+                        target="_blank" rel="noopener noreferrer"
+                        class="block break-all text-sm underline underline-offset-4">@yass._.nails</a>
+                    <div class="mt-4"><a
+                            href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20hacer%20una%20consulta."
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-block rounded-full border border-primary/40 px-4 py-2 text-xs font-semibold text-text-dark transition hover:bg-accent">Escribinos
+                            por WhatsApp</a></div>
+                </div>
+                <div>
+                    <h3 class="mb-3 font-semibold">Métodos de pago</h3>
+                    <p class="text-sm leading-7 text-text-light">Efectivo y transferencia<br />Tarjeta según el
+                        servicio.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer: navegación válida y cierre institucional. -->
+    <footer class="border-t border-primary/20">
+        <div class="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-6 py-9 md:flex-row md:items-center">
+            <div>
+                <p class="font-serif text-2xl">Yas Nails</p>
+                <p class="mt-2 text-xs text-text-light">Belleza y cuidado en Puerto Esperanza.</p>
+            </div>
+            <nav aria-label="Navegación al pie" class="flex flex-wrap gap-5 text-xs"><a href="#inicio"
+                    class="hover:underline">Inicio</a><a href="#servicios" class="hover:underline">Servicios</a><a
+                    href="#sobre-yas" class="hover:underline">Sobre Yas</a><a href="#contacto"
+                    class="hover:underline">Contacto</a></nav>
+            <p class="text-xs text-text-light">© 2026 Yas Nails</p>
+        </div>
+    </footer>
+    
+<!-- WHATSAPP FLOTANTE -->
+<a
+    id="whatsapp-float"
+    href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20hacer%20una%20consulta."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar a Yas Nails por WhatsApp"
+>
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.02 3C8.85 3 3.02 8.77 3.02 15.9c0 2.27.6 4.48 1.74 6.42L3 29l6.9-1.8a13.1 13.1 0 0 0 6.12 1.5h.01c7.17 0 12.99-5.77 12.99-12.89A12.75 12.75 0 0 0 16.02 3zm0 23.47c-1.88 0-3.73-.5-5.34-1.45l-.38-.22-4.1 1.07 1.1-3.98-.25-.4a10.57 10.57 0 0 1-1.63-5.59c0-5.83 4.77-10.57 10.61-10.57 2.83 0 5.49 1.1 7.49 3.1a10.48 10.48 0 0 1 3.1 7.48c0 5.83-4.76 10.56-10.6 10.56zm5.82-7.91c-.32-.16-1.9-.93-2.2-1.03-.3-.11-.52-.16-.73.16-.22.32-.84 1.03-1.03 1.24-.19.22-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.21.06-.4-.02-.56-.08-.16-.73-1.75-1-2.4-.27-.63-.54-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.67s1.16 3.09 1.32 3.3c.16.22 2.28 3.47 5.52 4.86.77.33 1.37.53 1.84.68.77.24 1.47.2 2.03.12.62-.1 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37z"/>
+    </svg>
+
+    <span>WhatsApp</span>
+</a>
+
+    <script src="./assets/js/api-config.js"></script>
+    <!-- Muestra el acceso administrativo solo cuando la API confirma el rol admin. -->
+    <script src="./assets/js/session.js" defer></script>
+</body>
+
+</html>

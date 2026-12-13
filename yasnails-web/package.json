@@ -1,0 +1,15 @@
+{
+  "name": "yasnails-integrado-frontend",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Frontend Yas Nails integrado con API PHP MVC y panel de administración",
+  "type": "module",
+  "scripts": {
+    "build": "tailwindcss -i ./styles.css -o ./output.css --minify",
+    "dev": "tailwindcss -i ./styles.css -o ./output.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}

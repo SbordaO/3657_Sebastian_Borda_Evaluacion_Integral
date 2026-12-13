@@ -1,0 +1,374 @@
+
+/* ==========================================
+   NAVBAR YAS NAILS
+========================================== */
+
+.yn-site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+
+    background: rgba(250, 248, 247, 0.96);
+    border-bottom: 1px solid rgba(155, 102, 117, 0.18);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.yn-header-inner {
+    width: min(100% - 48px, 1280px);
+    min-height: 86px;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
+
+    align-items: center;
+    gap: 24px;
+}
+
+
+/* LOGO */
+
+.yn-brand {
+    display: flex;
+    flex-direction: column;
+
+    justify-self: start;
+
+    color: #302a2b;
+    text-decoration: none;
+}
+
+.yn-brand > span {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+.yn-brand-heart {
+    color: #9b6675;
+}
+
+.yn-brand small {
+    margin-top: 6px;
+
+    color: #786f70;
+    font-size: 9px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+
+/* NAVEGACIÓN CENTRAL */
+
+.yn-main-nav {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(16px, 2.2vw, 34px);
+
+    white-space: nowrap;
+}
+
+.yn-main-nav a {
+    position: relative;
+
+    padding: 8px 0;
+
+    color: #403839;
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.yn-main-nav a:hover {
+    color: #9b6675;
+}
+
+.yn-main-nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: 3px;
+    left: 0;
+
+    height: 1px;
+
+    background: #9b6675;
+
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform .2s ease;
+}
+
+.yn-main-nav a:hover::after {
+    transform: scaleX(1);
+}
+
+.yn-main-nav .yn-calendar-link {
+    color: #9b6675;
+    font-weight: 700;
+}
+
+
+/* MENÚ DE CUENTA */
+
+.yn-account {
+    position: relative;
+    justify-self: end;
+}
+
+.yn-account summary {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    max-width: 190px;
+    padding: 11px 17px;
+
+    border: 1px solid rgba(155, 102, 117, .25);
+    border-radius: 30px;
+
+    color: #302a2b;
+    background: #fff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.yn-account summary::-webkit-details-marker {
+    display: none;
+}
+
+.yn-account summary:hover {
+    background: #f8eff1;
+}
+
+.yn-account summary span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.yn-chevron {
+    color: #9b6675;
+    transition: transform .2s ease;
+}
+
+.yn-account[open] .yn-chevron {
+    transform: rotate(180deg);
+}
+
+.yn-account-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    width: 235px;
+    padding: 20px;
+
+    border: 1px solid rgba(155, 102, 117, .2);
+    border-radius: 18px;
+
+    background: #fff;
+
+    box-shadow: 0 12px 35px rgba(50, 30, 35, .12);
+}
+
+.yn-account-panel p {
+    margin: 0;
+
+    color: #786f70;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.yn-account-panel a,
+.yn-account-panel button {
+    color: #403839;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.yn-account-panel a:hover,
+.yn-account-panel button:hover {
+    color: #9b6675;
+}
+
+.yn-account-panel button {
+    padding: 11px 13px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: #f8eff1;
+}
+
+.yn-account-panel [hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   RESPONSIVE: SIN MENÚ HAMBURGUESA
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .yn-header-inner {
+        grid-template-columns: 1fr auto;
+        gap: 12px 20px;
+
+        padding-top: 13px;
+        padding-bottom: 13px;
+    }
+
+    .yn-brand {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .yn-account {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .yn-main-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        justify-self: center;
+
+        flex-wrap: wrap;
+        gap: 10px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .yn-header-inner {
+        width: calc(100% - 28px);
+    }
+
+    .yn-brand > span {
+        font-size: 23px;
+    }
+
+    .yn-brand small {
+        font-size: 7px;
+    }
+
+    .yn-account summary {
+        max-width: 145px;
+        padding: 10px 12px;
+        gap: 7px;
+
+        font-size: 12px;
+    }
+
+    .yn-main-nav {
+        gap: 8px 17px;
+    }
+
+    .yn-main-nav a {
+        font-size: 12px;
+    }
+
+    .yn-account-panel {
+        width: 215px;
+    }
+}
+
+
+/* ==========================================
+   WHATSAPP FLOTANTE
+========================================== */
+
+#whatsapp-float {
+    position: fixed !important;
+
+    right: 25px !important;
+    bottom: calc(25px + env(safe-area-inset-bottom)) !important;
+
+    left: auto !important;
+    top: auto !important;
+
+    z-index: 99999 !important;
+
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 54px;
+    padding: 0 21px;
+
+    border: 0;
+    border-radius: 50px;
+
+    color: #fff !important;
+    background: #25D366 !important;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+
+    box-shadow: 0 6px 22px rgba(37, 211, 102, .28);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+#whatsapp-float:hover {
+    background: #1eae54 !important;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 26px rgba(37, 211, 102, .36);
+}
+
+#whatsapp-float svg {
+    width: 23px;
+    height: 23px;
+
+    fill: currentColor;
+}
+
+@media (max-width: 480px) {
+
+    #whatsapp-float {
+        right: 16px !important;
+        bottom: calc(17px + env(safe-area-inset-bottom)) !important;
+
+        min-height: 49px;
+        padding: 0 17px;
+
+        font-size: 13px;
+    }
+}

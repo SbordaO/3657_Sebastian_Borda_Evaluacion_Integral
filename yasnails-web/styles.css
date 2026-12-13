@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@config "./tailwind.config.js";
+@source "./index.html";
+/* Los estilos visuales del sitio se aplican mediante utilidades en index.html. */

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Ingresá o creá tu cuenta de Yas Nails."
+    >
+
+    <title>Mi cuenta | Yas Nails</title>
+
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="./favicon.svg"
+    >
+
+    <link
+        rel="stylesheet"
+        href="./assets/css/account.css"
+    >
+
+    <script src="./assets/js/api-config.js"></script>
+
+    <script
+        src="./assets/js/account.js"
+        defer
+    ></script>
+</head>
+
+<body>
+
+    <main class="account-shell">
+
+        <a class="brand" href="./index.html">
+            Yas Nails <span>♡</span>
+        </a>
+
+        <section class="account-card">
+
+            <p class="eyebrow">Tu espacio personal</p>
+
+            <h1>Bienvenida a Yas Nails</h1>
+
+            <p class="intro">
+                Ingresá para gestionar tus turnos o creá
+                tu cuenta para comenzar a reservar.
+            </p>
+
+
+            <div id="auth-panel">
+
+                <div class="tabs" role="tablist">
+
+                    <button
+                        class="tab is-active"
+                        id="show-login"
+                        type="button"
+                    >
+                        Iniciar sesión
+                    </button>
+
+                    <button
+                        class="tab"
+                        id="show-register"
+                        type="button"
+                    >
+                        Crear cuenta
+                    </button>
+
+                </div>
+
+
+                <!-- LOGIN -->
+
+                <form id="login-form" class="account-form">
+
+                    <label for="login-email">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        id="login-email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                        maxlength="150"
+                    >
+
+
+                    <label for="login-password">
+                        Contraseña
+                    </label>
+
+                    <input
+                        id="login-password"
+                        name="password"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+
+                    <button
+                        class="primary-button"
+                        id="login-button"
+                        type="submit"
+                    >
+                        Ingresar
+                    </button>
+
+                </form>
+
+
+                <!-- REGISTRO -->
+
+                <form
+                    id="register-form"
+                    class="account-form"
+                    hidden
+                >
+
+                    <div class="field-row">
+
+                        <div>
+                            <label for="register-nombres">
+                                Nombre
+                            </label>
+
+                            <input
+                                id="register-nombres"
+                                name="nombres"
+                                autocomplete="given-name"
+                                required
+                                maxlength="100"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="register-apellidos">
+                                Apellido
+                            </label>
+
+                            <input
+                                id="register-apellidos"
+                                name="apellidos"
+                                autocomplete="family-name"
+                                required
+                                maxlength="100"
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <label for="register-telefono">
+                        Teléfono (opcional)
+                    </label>
+
+                    <input
+                        id="register-telefono"
+                        name="telefono"
+                        type="tel"
+                        autocomplete="tel"
+                        maxlength="20"
+                    >
+
+
+                    <label for="register-email">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        id="register-email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                        maxlength="150"
+                    >
+
+
+                    <label for="register-password">
+                        Contraseña
+                    </label>
+
+                    <input
+                        id="register-password"
+                        name="password"
+                        type="password"
+                        autocomplete="new-password"
+                        required
+                        minlength="10"
+                        maxlength="128"
+                    >
+
+
+                    <label for="register-confirm">
+                        Repetir contraseña
+                    </label>
+
+                    <input
+                        id="register-confirm"
+                        name="confirm"
+                        type="password"
+                        autocomplete="new-password"
+                        required
+                        minlength="10"
+                        maxlength="128"
+                    >
+
+                    <p class="hint">
+                        Usá al menos 10 caracteres.
+                    </p>
+
+
+                    <button
+                        class="primary-button"
+                        id="register-button"
+                        type="submit"
+                    >
+                        Crear mi cuenta
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- SESIÓN ACTIVA -->
+
+            <section
+                id="session-panel"
+                class="session-panel"
+                hidden
+            >
+
+                <h2 id="session-greeting">
+                    Tu sesión está activa.
+                </h2>
+
+                <p id="session-description"></p>
+
+                <a
+                    id="session-action"
+                    class="primary-button link-button"
+                    href="./index.html"
+                >
+                    Volver al sitio
+                </a>
+
+                <button
+                    id="logout-button"
+                    class="secondary-button"
+                    type="button"
+                >
+                    Cerrar sesión
+                </button>
+
+            </section>
+
+
+            <p
+                id="account-message"
+                class="message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+
+            <a class="back-link" href="./index.html">
+                ← Volver al sitio
+            </a>
+
+        </section>
+
+        <p class="footer-note">
+            Yas Nails · Beauty · Nails · Lashes · Brows
+        </p>
+
+    </main>
+
+</body>
+</html>

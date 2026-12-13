@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel profesional | Yas Nails</title>
+
+    <link rel="stylesheet" href="../output.css">
+
+    <link rel="stylesheet" href="../assets/css/professional.css">
+
+    <script src="../assets/js/api-config.js"></script>
+
+    <script src="../assets/js/professional.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header class="professional-header">
+
+        <div class="header-inner">
+
+            <a href="../index.html" class="brand">
+                Yas Nails ♡
+            </a>
+
+            <span class="header-label">
+                Panel profesional
+            </span>
+
+            <button id="professional-logout" class="logout-button" type="button">
+
+                Cerrar sesión
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main id="professional-content" class="professional-page" hidden>
+
+        <section class="professional-intro">
+
+            <span class="eyebrow">
+                Espacio de trabajo
+            </span>
+
+            <h1 id="professional-greeting">
+                Bienvenida.
+            </h1>
+
+            <p>
+                Organizá tu jornada y consultá
+                tus próximos turnos.
+            </p>
+
+            <span id="current-date" class="current-date">
+            </span>
+
+        </section>
+
+
+        <!-- ESTADÍSTICAS -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+
+                <span>Turnos de hoy</span>
+
+                <strong id="stat-today">0</strong>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span>Pendientes</span>
+
+                <strong id="stat-pending">0</strong>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span>Confirmados</span>
+
+                <strong id="stat-confirmed">0</strong>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span>Completados</span>
+
+                <strong id="stat-completed">0</strong>
+
+            </article>
+
+        </section>
+
+
+        <!-- AGENDA -->
+
+        <section class="agenda-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Mi agenda</h2>
+
+                    <p>
+                        Consultá tus turnos asignados,
+                        tiempos de atención y preparación.
+                    </p>
+
+                </div>
+
+                <button id="refresh-agenda" class="refresh-button" type="button">
+
+                    Actualizar agenda
+
+                </button>
+
+            </div>
+
+
+            <!-- FILTROS -->
+
+            <div class="agenda-filters">
+
+                <div class="filter-buttons">
+
+                    <button type="button" data-period="today" class="filter-button is-active">
+
+                        Hoy
+
+                    </button>
+
+                    <button type="button" data-period="week" class="filter-button">
+
+                        Esta semana
+
+                    </button>
+
+                    <button type="button" data-period="all" class="filter-button">
+
+                        Todos
+
+                    </button>
+
+                </div>
+
+                <select id="status-filter">
+
+                    <option value="all">
+                        Todos los estados
+                    </option>
+
+                    <option value="pendiente">
+                        Pendientes
+                    </option>
+
+                    <option value="confirmada">
+                        Confirmados
+                    </option>
+
+                    <option value="completada">
+                        Completados
+                    </option>
+
+                    <option value="cancelada">
+                        Cancelados
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div id="agenda-list" aria-live="polite">
+
+                Cargando agenda...
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- MENSAJES -->
+
+    <p id="professional-message" class="professional-message" role="status">
+
+        Verificando sesión...
+
+    </p>
+
+
+    <footer class="professional-footer">
+
+        © 2026 Yas Nails · Panel profesional.
+
+    </footer>
+
+</body>
+
+</html>

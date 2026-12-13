@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios y bloqueos | Yas Nails Admin</title>
+
+    <link rel="stylesheet" href="./css/admin.css">
+
+    <script src="../assets/js/api-config.js"></script>
+    <script src="./js/admin-common.js" defer></script>
+    <script src="./js/horarios.js" defer></script>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar"></aside>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <h1>Horarios y bloqueos</h1>
+                    <p>Administrá la disponibilidad de las profesionales.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span id="user-chip" class="user-chip">
+                        Administrador
+                    </span>
+
+                    <button id="logout-button" class="btn btn-light" type="button">
+                        Cerrar sesión
+                    </button>
+                </div>
+            </header>
+
+            <!-- Selección de profesional -->
+
+            <section class="panel schedule-selector">
+
+                <div class="field">
+                    <label for="professional-select">
+                        Profesional
+                    </label>
+
+                    <select id="professional-select" disabled>
+                        <option value="">
+                            Cargando profesionales...
+                        </option>
+                    </select>
+                </div>
+
+                <button id="refresh-button" class="btn btn-light" type="button" disabled>
+                    Actualizar
+                </button>
+
+            </section>
+
+            <p id="schedule-error" class="schedule-error" role="alert" hidden></p>
+
+            <div id="schedule-content" hidden>
+
+                <!-- Indicadores -->
+
+                <section class="stats">
+
+                    <article class="stat">
+                        <div class="stat-label">Horarios activos</div>
+                        <div id="active-schedules" class="stat-value">0</div>
+                    </article>
+
+                    <article class="stat">
+                        <div class="stat-label">Días laborales</div>
+                        <div id="working-days" class="stat-value">0</div>
+                    </article>
+
+                    <article class="stat">
+                        <div class="stat-label">Bloqueos vigentes</div>
+                        <div id="active-blocks" class="stat-value">0</div>
+                    </article>
+
+                </section>
+
+                <!-- Vista semanal -->
+
+                <section class="panel schedule-week-panel">
+
+                    <h2>Disponibilidad semanal</h2>
+
+                    <p class="panel-intro">
+                        Horarios laborales recurrentes de lunes a domingo.
+                        Las reservas y bloqueos pueden reducir la disponibilidad real.
+                    </p>
+
+                    <div id="weekly-schedule" class="schedule-week"></div>
+
+                </section>
+
+                <!-- Gestión de horarios -->
+
+                <section class="content-grid schedule-section">
+
+                    <article class="panel">
+
+                        <h2 id="schedule-form-title">
+                            Agregar horario
+                        </h2>
+
+                        <p class="panel-intro">
+                            Definí un turno laboral semanal.
+                        </p>
+
+                        <form id="schedule-form">
+
+                            <input id="schedule-id" type="hidden">
+
+                            <div class="field">
+
+                                <label for="schedule-day">Día</label>
+
+                                <select id="schedule-day" required>
+                                    <option value="1">Lunes</option>
+                                    <option value="2">Martes</option>
+                                    <option value="3">Miércoles</option>
+                                    <option value="4">Jueves</option>
+                                    <option value="5">Viernes</option>
+                                    <option value="6">Sábado</option>
+                                    <option value="7">Domingo</option>
+                                </select>
+
+                            </div>
+
+                            <div class="field">
+                                <label for="schedule-start">Hora de inicio</label>
+                                <input id="schedule-start" type="time" step="1" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="schedule-end">Hora de finalización</label>
+                                <input id="schedule-end" type="time" step="1" required>
+                            </div>
+
+                            <div class="form-actions">
+
+                                <button class="btn" type="submit">
+                                    Guardar
+                                </button>
+
+                                <button id="schedule-cancel" class="btn btn-light" type="button" hidden>
+                                    Cancelar
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <h2>Horarios registrados</h2>
+
+                        <p class="panel-intro">
+                            Editá, activá o desactivá los horarios existentes.
+                        </p>
+
+                        <div class="table-wrap">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Día</th>
+                                        <th>Inicio</th>
+                                        <th>Fin</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="schedule-table"></tbody>
+                            </table>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- Gestión de bloqueos -->
+
+                <section class="content-grid schedule-section">
+
+                    <article class="panel">
+
+                        <h2 id="block-form-title">
+                            Agregar bloqueo
+                        </h2>
+
+                        <p class="panel-intro">
+                            Reservá períodos de indisponibilidad temporal.
+                        </p>
+
+                        <form id="block-form">
+
+                            <input id="block-id" type="hidden">
+
+                            <div class="field">
+                                <label for="block-start">Fecha y hora de inicio</label>
+                                <input id="block-start" type="datetime-local" step="1" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="block-end">Fecha y hora de fin</label>
+                                <input id="block-end" type="datetime-local" step="1" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="block-reason">Motivo</label>
+                                <textarea id="block-reason" maxlength="150" placeholder="Ej. Vacaciones"></textarea>
+                            </div>
+
+                            <p class="schedule-help">
+                                Las fechas corresponden a la hora de Argentina.
+                            </p>
+
+                            <div class="form-actions">
+
+                                <button class="btn" type="submit">
+                                    Guardar
+                                </button>
+
+                                <button id="block-cancel" class="btn btn-light" type="button" hidden>
+                                    Cancelar
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <h2>Bloqueos registrados</h2>
+
+                        <p class="panel-intro">
+                            Consultá los bloqueos vigentes y anteriores.
+                        </p>
+
+                        <div class="field">
+                            <label for="block-filter">Filtrar bloqueos</label>
+
+                            <select id="block-filter">
+                                <option value="all">Todos</option>
+                                <option value="current">Vigentes</option>
+                                <option value="inactive">Desactivados</option>
+                                <option value="expired">Finalizados</option>
+                            </select>
+                        </div>
+
+                        <div class="table-wrap">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Inicio</th>
+                                        <th>Fin</th>
+                                        <th>Motivo</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="block-table"></tbody>
+                            </table>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+
+</html>

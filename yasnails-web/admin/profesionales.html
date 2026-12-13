@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profesionales | Yas Nails Admin</title>
+
+    <link rel="stylesheet" href="./css/admin.css">
+
+    <script src="../assets/js/api-config.js"></script>
+    <script src="./js/admin-common.js" defer></script>
+    <script src="./js/profesionales.js" defer></script>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar"></aside>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <h1>Gestión de profesionales</h1>
+                    <p>Administrá el equipo, sus servicios y cuentas de acceso.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span id="user-chip" class="user-chip">
+                        Administrador
+                    </span>
+
+                    <button id="logout-button" class="btn btn-light" type="button">
+                        Cerrar sesión
+                    </button>
+                </div>
+            </header>
+
+            <!-- Indicadores -->
+            <section class="stats">
+
+                <article class="stat">
+                    <div class="stat-label">Profesionales registradas</div>
+                    <div id="total-professionals" class="stat-value">—</div>
+                </article>
+
+                <article class="stat">
+                    <div class="stat-label">Profesionales activas</div>
+                    <div id="active-professionals" class="stat-value">—</div>
+                </article>
+
+                <article class="stat">
+                    <div class="stat-label">Cuentas habilitadas</div>
+                    <div id="active-accounts" class="stat-value">—</div>
+                </article>
+
+            </section>
+
+            <!-- Listado principal -->
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Equipo de profesionales</h2>
+                        <p class="panel-intro">
+                            Gestioná la información y los permisos de cada profesional.
+                        </p>
+                    </div>
+
+                    <div class="topbar-actions">
+
+                        <button id="refresh-button" class="btn btn-light" type="button" disabled>
+                            Actualizar
+                        </button>
+
+                        <button id="new-professional" class="btn" type="button" disabled>
+                            + Nueva profesional
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="professional-filters">
+
+                    <div class="field">
+                        <label for="filter-search">Buscar profesional</label>
+                        <input id="filter-search" type="search" placeholder="Nombre, correo o especialidad...">
+                    </div>
+
+                    <div class="field">
+                        <label for="filter-status">Estado laboral</label>
+
+                        <select id="filter-status">
+                            <option value="all">Todos los estados</option>
+                            <option value="active">Activas</option>
+                            <option value="inactive">Inactivas</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="filter-account">Cuenta de acceso</label>
+
+                        <select id="filter-account">
+                            <option value="all">Todas las cuentas</option>
+                            <option value="enabled">Habilitadas</option>
+                            <option value="disabled">Deshabilitadas</option>
+                            <option value="none">Sin cuenta</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <p id="results-count" aria-live="polite"></p>
+
+                <div id="professionals-list" class="professionals-list">
+                    <p class="empty">Cargando profesionales...</p>
+                </div>
+
+                <p class="category-help">
+                    Las profesionales no se eliminan físicamente.
+                    Se desactivan para conservar el historial de reservas.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Registro y edición -->
+    <dialog id="professional-dialog" class="admin-dialog">
+
+        <div class="dialog-header">
+
+            <h2 id="professional-title">Nueva profesional</h2>
+
+            <button type="button" class="dialog-close" data-close="professional-dialog" aria-label="Cerrar">×</button>
+
+        </div>
+
+        <form id="professional-form">
+
+            <input id="professional-id" type="hidden">
+
+            <div class="dialog-grid">
+
+                <div class="field">
+                    <label for="first-name">Nombres *</label>
+                    <input id="first-name" required>
+                </div>
+
+                <div class="field">
+                    <label for="last-name">Apellidos *</label>
+                    <input id="last-name" required>
+                </div>
+
+            </div>
+
+            <div class="field">
+                <label for="professional-email">Correo electrónico</label>
+                <input id="professional-email" type="email">
+            </div>
+
+            <div class="field">
+                <label for="specialty">Especialidad</label>
+                <input id="specialty" placeholder="Ej. Manicura y pedicura">
+            </div>
+
+            <p class="category-help">
+                El registro de una profesional no crea automáticamente
+                una cuenta de acceso ni asigna servicios.
+            </p>
+
+            <p id="professional-error" class="notice" role="alert"></p>
+
+            <div class="form-actions">
+
+                <button id="save-professional" class="btn" type="submit">
+                    Guardar profesional
+                </button>
+
+                <button class="btn btn-light" type="button" data-close="professional-dialog">
+                    Cancelar
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- Asignación de servicios -->
+    <dialog id="services-dialog" class="admin-dialog">
+
+        <div class="dialog-header">
+
+            <h2>Asignar servicios</h2>
+
+            <button class="dialog-close" type="button" data-close="services-dialog" aria-label="Cerrar">×</button>
+
+        </div>
+
+        <p id="services-professional" class="panel-intro"></p>
+
+        <form id="services-form">
+
+            <input id="services-professional-id" type="hidden">
+
+            <div id="services-list" class="assignment-list"></div>
+
+            <p class="category-help">
+                Seleccioná los servicios que puede realizar esta profesional.
+                Los servicios inactivos no se pueden asignar.
+            </p>
+
+            <p id="services-error" class="notice" role="alert"></p>
+
+            <div class="form-actions">
+
+                <button id="save-services" class="btn" type="submit" disabled>
+                    Guardar asignaciones
+                </button>
+
+                <button class="btn btn-light" type="button" data-close="services-dialog">
+                    Cancelar
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- Gestión de cuenta -->
+    <dialog id="account-dialog" class="admin-dialog">
+
+        <div class="dialog-header">
+
+            <h2>Cuenta de acceso</h2>
+
+            <button class="dialog-close" type="button" data-close="account-dialog" aria-label="Cerrar">×</button>
+
+        </div>
+
+        <p id="account-professional" class="panel-intro"></p>
+
+        <input id="account-professional-id" type="hidden">
+
+        <div id="account-summary" class="account-summary"></div>
+
+        <!-- Crear cuenta -->
+        <form id="create-account-form" hidden>
+
+            <div class="field">
+                <label for="account-email">Correo de acceso *</label>
+
+                <input id="account-email" type="email" maxlength="150" required>
+            </div>
+
+            <div class="field">
+                <label for="account-password">Contraseña inicial *</label>
+
+                <input id="account-password" type="password" minlength="10" maxlength="72" autocomplete="new-password"
+                    required>
+            </div>
+
+            <div class="field">
+                <label for="account-password-confirm">
+                    Confirmar contraseña *
+                </label>
+
+                <input id="account-password-confirm" type="password" minlength="10" maxlength="72"
+                    autocomplete="new-password" required>
+            </div>
+
+            <button class="btn btn-block" type="submit">
+                Crear cuenta
+            </button>
+
+        </form>
+
+        <!-- Administrar cuenta existente -->
+        <section id="existing-account" hidden>
+
+            <div class="form-actions">
+
+                <button id="toggle-account" class="btn btn-light" type="button">
+                    Cambiar estado
+                </button>
+
+                <button id="show-password-form" class="btn" type="button">
+                    Restablecer contraseña
+                </button>
+
+            </div>
+
+            <form id="password-form" hidden>
+
+                <div class="field">
+                    <label for="new-password">Nueva contraseña *</label>
+
+                    <input id="new-password" type="password" minlength="10" maxlength="72" autocomplete="new-password"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="new-password-confirm">
+                        Confirmar nueva contraseña *
+                    </label>
+
+                    <input id="new-password-confirm" type="password" minlength="10" maxlength="72"
+                        autocomplete="new-password" required>
+                </div>
+
+                <p class="category-help">
+                    Restablecer la contraseña revocará todas las sesiones
+                    anteriores de esta cuenta.
+                </p>
+
+                <button class="btn btn-block" type="submit">
+                    Actualizar contraseña
+                </button>
+
+            </form>
+
+        </section>
+
+        <p id="account-error" class="notice" role="alert"></p>
+
+        <div class="form-actions">
+
+            <button class="btn btn-light" type="button" data-close="account-dialog">
+                Cerrar
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+
+</html>

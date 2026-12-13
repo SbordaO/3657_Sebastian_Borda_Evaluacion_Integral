@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reservas | Yas Nails Admin</title>
+
+    <link rel="stylesheet" href="./css/admin.css">
+
+    <script src="../assets/js/api-config.js"></script>
+
+    <script src="./js/admin-common.js" defer></script>
+
+    <script src="./js/reservas.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar"></aside>
+
+        <main class="main">
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>Gestión de reservas</h1>
+
+                    <p>
+                        Consultá y administrá los turnos del negocio.
+                    </p>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <span id="user-chip" class="user-chip">
+                        Administrador
+                    </span>
+
+                    <button id="logout-button" class="btn btn-light" type="button">
+                        Cerrar sesión
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <section class="stats stats-four">
+
+                <article class="stat">
+
+                    <div class="stat-label">Pendientes</div>
+
+                    <div id="count-pending" class="stat-value">—</div>
+
+                </article>
+
+                <article class="stat">
+
+                    <div class="stat-label">Confirmadas</div>
+
+                    <div id="count-confirmed" class="stat-value">—</div>
+
+                </article>
+
+                <article class="stat">
+
+                    <div class="stat-label">Completadas</div>
+
+                    <div id="count-completed" class="stat-value">—</div>
+
+                </article>
+
+                <article class="stat">
+
+                    <div class="stat-label">Canceladas</div>
+
+                    <div id="count-cancelled" class="stat-value">—</div>
+
+                </article>
+
+            </section>
+
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>Reservas registradas</h2>
+
+                        <p class="panel-intro">
+                            Filtrá las reservas y gestioná sus estados.
+                        </p>
+
+                    </div>
+
+                    <button id="refresh-button" class="btn btn-light" type="button">
+                        Actualizar
+                    </button>
+
+                </div>
+
+
+                <div class="filters">
+
+                    <div class="field">
+
+                        <label for="filter-search">
+                            Buscar cliente o servicio
+                        </label>
+
+                        <input id="filter-search" type="search" placeholder="Buscar...">
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="filter-date">Fecha</label>
+
+                        <input id="filter-date" type="date">
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="filter-status">Estado</label>
+
+                        <select id="filter-status">
+
+                            <option value="">Todos</option>
+
+                            <option value="pendiente">
+                                Pendiente
+                            </option>
+
+                            <option value="confirmada">
+                                Confirmada
+                            </option>
+
+                            <option value="completada">
+                                Completada
+                            </option>
+
+                            <option value="cancelada">
+                                Cancelada
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="filter-professional">
+                            Profesional
+                        </label>
+
+                        <select id="filter-professional">
+
+                            <option value="">Todas</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="filter-footer">
+
+                    <span id="results-count"></span>
+
+                    <button id="clear-filters" class="btn btn-light" type="button">
+
+                        Limpiar filtros
+
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Cliente</th>
+
+                                <th>Profesional</th>
+
+                                <th>Servicio</th>
+
+                                <th>Horario</th>
+
+                                <th>Precio</th>
+
+                                <th>Estado</th>
+
+                                <th>Acciones</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="reservations-body">
+
+                            <tr>
+
+                                <td colspan="8" class="empty">
+                                    Cargando reservas...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+
+</html>

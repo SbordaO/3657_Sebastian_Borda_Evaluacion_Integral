@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi perfil | Yas Nails</title>
+
+    <link rel="stylesheet" href="./output.css">
+    <link rel="stylesheet" href="./assets/css/navigation.css">
+    <link rel="stylesheet" href="./assets/css/profile.css">
+
+    <script src="./assets/js/api-config.js"></script>
+    <script src="./assets/js/profile.js" defer></script>
+</head>
+
+<body>
+
+    <header class="yn-site-header">
+        <div class="yn-header-inner">
+
+            <a href="./index.html" class="yn-brand">
+                <span>Yas Nails<span class="yn-brand-heart"> ♡</span></span>
+                <small>Beauty · Nails · Lashes · Brows</small>
+            </a>
+
+            <nav class="yn-main-nav">
+                <a href="./index.html">Inicio</a>
+                <a href="./index.html#servicios">Servicios</a>
+                <a href="./reservar.html">Calendario</a>
+                <a href="./perfil.html">Mi perfil</a>
+            </nav>
+
+            <button id="profile-logout" class="profile-logout">
+                Cerrar sesión
+            </button>
+
+        </div>
+    </header>
+
+    <main class="profile-page" id="profile-content" hidden>
+
+        <section class="profile-intro">
+
+            <p class="profile-eyebrow">Tu espacio personal</p>
+
+            <h1 id="profile-greeting">Bienvenida.</h1>
+
+            <p>Gestioná tus turnos y consultá tus próximas citas.</p>
+
+        </section>
+
+        <section class="profile-stats">
+
+            <article class="profile-stat">
+                <span>Próximos turnos</span>
+                <strong id="stat-upcoming">0</strong>
+            </article>
+
+            <article class="profile-stat">
+                <span>Turnos completados</span>
+                <strong id="stat-completed">0</strong>
+            </article>
+
+            <article class="profile-stat">
+                <span>Turnos cancelados</span>
+                <strong id="stat-cancelled">0</strong>
+            </article>
+
+        </section>
+
+        <section class="profile-card">
+
+            <h2>Mis datos</h2>
+
+            <div class="profile-data">
+                <div>
+                    <small>Nombre</small>
+                    <p id="profile-name"></p>
+                </div>
+
+                <div>
+                    <small>Correo electrónico</small>
+                    <p id="profile-email"></p>
+                </div>
+
+                <div>
+                    <small>Tipo de cuenta</small>
+                    <p>Cliente</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="profile-card">
+
+            <div class="profile-section-header">
+
+                <h2>Mis reservas</h2>
+
+                <a href="./reservar.html" class="profile-button">
+                    + Nuevo turno
+                </a>
+
+            </div>
+
+            <div id="reservation-list" aria-live="polite">
+                Cargando reservas...
+            </div>
+
+        </section>
+
+    </main>
+
+    <p id="profile-message" class="profile-message" role="status"></p>
+
+    <footer class="profile-footer">
+        © 2026 Yas Nails · Belleza y cuidado en Puerto Esperanza.
+    </footer>
+
+</body>
+</html>

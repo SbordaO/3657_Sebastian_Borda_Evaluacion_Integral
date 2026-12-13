@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acceso al panel administrativo de Yas Nails.">
+  <title>Iniciar sesión | Yas Nails</title>
+  <link rel="stylesheet" href="./css/admin.css">
+  <script src="../assets/js/api-config.js"></script>
+  <script src="./js/login.js" defer></script>
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-card" aria-labelledby="login-title">
+      <a class="brand" href="../index.html" style="text-decoration:none">Yas Nails<span> ♡</span></a>
+      <p class="kicker">Panel de administración</p>
+      <h1 id="login-title">Qué bueno verte.</h1>
+      <p class="subtext">Ingresá con tu cuenta administrativa para gestionar el catálogo de servicios.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="username" placeholder="admin@yasnails.local" required>
+        </div>
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+        </div>
+        <button id="submit-button" class="btn btn-block" type="submit">Ingresar al panel</button>
+        <p id="login-error" class="notice" role="alert"></p>
+      </form>
+      <p class="auth-foot"><a href="../index.html">Volver al sitio público</a></p>
+    </section>
+  </main>
+</body>
+</html>

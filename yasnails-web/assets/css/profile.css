@@ -1,0 +1,259 @@
+body {
+    margin: 0;
+    background: #faf8f7;
+    color: #302a2b;
+}
+
+.profile-page {
+    width: min(1100px, calc(100% - 36px));
+    margin: 0 auto;
+    padding: 50px 0 80px;
+}
+
+.profile-page[hidden] {
+    display: none;
+}
+
+.profile-intro {
+    margin-bottom: 30px;
+}
+
+.profile-eyebrow {
+    color: #9b6675;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.profile-intro h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+.profile-intro > p:last-child {
+    color: #786f70;
+    font-size: 14px;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.profile-stat,
+.profile-card {
+    background: #fff;
+    border: 1px solid #eadde0;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(50, 30, 40, .04);
+}
+
+.profile-stat span {
+    display: block;
+    font-size: 13px;
+    color: #786f70;
+}
+
+.profile-stat strong {
+    display: block;
+    margin-top: 12px;
+    font-size: 34px;
+    color: #9b6675;
+}
+
+.profile-card {
+    margin-top: 24px;
+}
+
+.profile-card h2 {
+    margin: 0 0 20px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.profile-data {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    overflow-wrap: anywhere;
+}
+
+.profile-data small {
+    color: #786f70;
+    font-size: 12px;
+}
+
+.profile-data p {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.profile-section-header h2 {
+    margin: 0;
+}
+
+.profile-button,
+.profile-logout {
+    display: inline-block;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #302a2b;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.profile-logout {
+    justify-self: end;
+    background: #f5e9ec;
+    color: #805061;
+}
+
+.profile-button:hover {
+    background: #805061;
+}
+
+.reservation-item {
+    padding: 22px;
+    margin-bottom: 14px;
+    border: 1px solid #eadde0;
+    border-radius: 16px;
+    background: #fffafb;
+}
+
+.reservation-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.reservation-header h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.reservation-item p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #786f70;
+}
+
+.reservation-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.status-pendiente {
+    background: #fff1d8;
+    color: #94651c;
+}
+
+.status-confirmada {
+    background: #e1f3e8;
+    color: #287749;
+}
+
+.status-completada {
+    background: #e7edf8;
+    color: #435e94;
+}
+
+.status-cancelada {
+    background: #fbe4e8;
+    color: #a33d4d;
+}
+
+.reservation-price {
+    margin-top: 15px;
+    padding-top: 14px;
+    border-top: 1px solid #eadde0;
+    font-weight: 700;
+}
+
+.profile-message,
+.profile-empty {
+    padding: 20px;
+    text-align: center;
+    color: #786f70;
+    font-size: 14px;
+}
+
+.profile-footer {
+    border-top: 1px solid #eadde0;
+    padding: 25px;
+    text-align: center;
+    color: #786f70;
+    font-size: 12px;
+}
+
+@media (max-width: 1050px) {
+    .profile-logout {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .profile-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-data {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+}
+.reservation-cancel {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 18px;
+    border: 1px solid #e5b7c0;
+    border-radius: 25px;
+    background: #fbe4e8;
+    color: #a33d4d;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.reservation-cancel:hover {
+    background: #a33d4d;
+    color: #fff;
+}
+
+.reservation-cancel:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Categorías | Yas Nails Admin</title>
+
+    <link rel="stylesheet" href="./css/admin.css">
+
+    <script src="../assets/js/api-config.js"></script>
+
+    <script src="./js/admin-common.js" defer></script>
+
+    <script src="./js/categorias.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar"></aside>
+
+        <main class="main">
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>Gestión de categorías</h1>
+
+                    <p>
+                        Organizá las categorías del catálogo de servicios.
+                    </p>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <span id="user-chip" class="user-chip">
+                        Administrador
+                    </span>
+
+                    <button id="logout-button" class="btn btn-light" type="button">
+                        Cerrar sesión
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <section class="stats">
+
+                <article class="stat">
+
+                    <div class="stat-label">
+                        Categorías registradas
+                    </div>
+
+                    <div id="total-categories" class="stat-value">—</div>
+
+                </article>
+
+                <article class="stat">
+
+                    <div class="stat-label">
+                        Categorías con servicios
+                    </div>
+
+                    <div id="used-categories" class="stat-value">—</div>
+
+                </article>
+
+                <article class="stat">
+
+                    <div class="stat-label">
+                        Categorías sin servicios
+                    </div>
+
+                    <div id="empty-categories" class="stat-value">—</div>
+
+                </article>
+
+            </section>
+
+
+            <section class="content-grid">
+
+                <article class="panel">
+
+                    <h2 id="form-title">
+                        Agregar categoría
+                    </h2>
+
+                    <p class="panel-intro">
+                        Las categorías permiten agrupar los servicios
+                        ofrecidos por Yas Nails.
+                    </p>
+
+                    <form id="category-form">
+
+                        <input id="category-id" type="hidden">
+
+                        <div class="field">
+
+                            <label for="name">
+                                Nombre *
+                            </label>
+
+                            <input id="name" name="name" required placeholder="Ej. Pestañas">
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="description">
+                                Descripción
+                            </label>
+
+                            <textarea id="description" name="description" placeholder="Descripción de la categoría">
+                            </textarea>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button id="save-button" class="btn" type="submit">
+
+                                Guardar categoría
+
+                            </button>
+
+                            <button id="cancel-edit" class="btn btn-light" type="button" hidden>
+
+                                Cancelar
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </article>
+
+
+                <article class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>Categorías registradas</h2>
+
+                            <p class="panel-intro">
+                                Consultá y administrá las categorías.
+                            </p>
+
+                        </div>
+
+                        <button id="refresh-button" class="btn btn-light" type="button">
+
+                            Actualizar
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="filter-search">
+                            Buscar categoría
+                        </label>
+
+                        <input id="filter-search" type="search" placeholder="Buscar por nombre...">
+
+                    </div>
+
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>ID</th>
+
+                                    <th>Categoría</th>
+
+                                    <th>Servicios</th>
+
+                                    <th>Acciones</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="categories-body">
+
+                                <tr>
+
+                                    <td colspan="4" class="empty">
+                                        Cargando categorías...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="category-help">
+
+                        Las categorías con servicios asociados
+                        no pueden eliminarse.
+
+                    </p>
+
+                </article>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel administrativo de Yas Nails.">
+  <title>Servicios | Yas Nails Admin</title>
+  <link rel="stylesheet" href="./css/admin.css">
+  <script src="../assets/js/api-config.js"></script>
+  <script src="./js/admin-common.js" defer></script>
+  <script src="./js/servicios.js" defer></script>
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar"></aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Servicios</h1>
+          <p>Administrá el catálogo que utiliza el sitio web.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <span id="user-chip" class="user-chip">Administrador</span>
+          <button id="logout-button" class="btn btn-light" type="button">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Resumen del catálogo">
+        <article class="stat">
+          <div class="stat-label">Servicios registrados</div>
+          <div id="total-services" class="stat-value">—</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">Servicios activos</div>
+          <div id="active-services" class="stat-value">—</div>
+        </article>
+        <article class="stat">
+          <div class="stat-label">Categorías disponibles</div>
+          <div id="total-categories" class="stat-value">—</div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel">
+          <h2 id="form-title">Agregar servicio</h2>
+          <p class="panel-intro">Completá los datos. Los campos obligatorios deben coincidir con las reglas de
+            validación de la API.</p>
+          <form id="service-form">
+            <input id="service-id" type="hidden">
+            <div class="field"><label for="name">Nombre *</label><input id="name" name="name" maxlength="100" required
+                placeholder="Ej. Manicura clásica"></div>
+            <div class="field"><label for="category">Categoría *</label><select id="category" name="category" required>
+                <option value="">Cargando categorías...</option>
+              </select></div>
+            <div class="field"><label for="description">Descripción</label><textarea id="description" name="description"
+                placeholder="Descripción del servicio"></textarea></div>
+            <div class="field"><label for="price">Precio registrado</label><input id="price" name="price" type="number"
+                min="0" step="0.01" placeholder="Ej. 95.00"></div>
+            <div class="field">
+              <label for="duration">Duración en minutos *</label>
+              <input id="duration" name="duration" type="number" min="1" step="1" required placeholder="Ej. 45">
+            </div>
+
+            <!-- NUEVO: Tiempo de preparación -->
+
+            <div class="field">
+              <label for="preparation">
+                Tiempo de preparación (minutos)
+              </label>
+
+              <input id="preparation" name="preparation" type="number" min="0" max="120" step="1" value="0" required>
+
+              <small class="service-time-help">
+                Margen reservado después de cada atención.
+              </small>
+            </div>
+
+            <div class="service-time-summary">
+              <span>Ocupación total de agenda</span>
+
+              <strong id="total-occupation" aria-live="polite">
+                0 minutos
+              </strong>
+            </div>
+
+            <!-- FIN DEL NUEVO BLOQUE -->
+
+            <div class="field">
+              <label for="active">Estado</label>
+
+              <select id="active" name="active">
+                <option value="1">Activo</option>
+                <option value="0">Inactivo</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button id="save-button" class="btn" type="submit">Guardar servicio</button>
+              <button id="cancel-edit" class="btn btn-light" type="button" hidden>Cancelar</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px">
+            <div>
+              <h2>Catálogo de servicios</h2>
+              <p class="panel-intro" style="margin-bottom:0">Datos consultados directamente desde la API PHP.</p>
+            </div>
+            <button id="refresh-button" class="btn btn-light" type="button">Actualizar</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Servicio</th>
+                  <th>Precio</th>
+                  <th>Tiempos del servicio</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="services-body">
+                <tr>
+                  <td colspan="5" class="empty">Cargando servicios...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>

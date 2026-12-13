@@ -1,0 +1,223 @@
+
+<!doctype html>
+<html lang="es-AR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Consultá los horarios disponibles y reservá tu turno en Yas Nails."
+    >
+
+    <title>Reservar turno | Yas Nails</title>
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./output.css">
+    <link rel="stylesheet" href="./assets/css/navigation.css">
+    <link rel="stylesheet" href="./assets/css/booking.css">
+
+    <script src="./assets/js/api-config.js"></script>
+    <script src="./assets/js/booking.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="yn-site-header">
+        <div class="yn-header-inner">
+
+            <a href="./index.html" class="yn-brand">
+                <span>Yas Nails<span class="yn-brand-heart"> ♡</span></span>
+                <small>Beauty · Nails · Lashes · Brows</small>
+            </a>
+
+            <nav class="yn-main-nav" aria-label="Navegación principal">
+                <a href="./index.html#inicio">Inicio</a>
+                <a href="./index.html#servicios">Servicios</a>
+                <a href="./reservar.html" class="yn-calendar-link">Calendario</a>
+                <a href="./index.html#sobre-yas">Sobre Yas</a>
+                <a href="./index.html#contacto">Contacto</a>
+            </nav>
+
+            <a href="./cuenta.html" class="yn-account-page-link">
+                Mi cuenta
+            </a>
+
+        </div>
+    </header>
+
+
+    <main class="booking-page">
+
+        <section class="booking-intro">
+            <p class="booking-eyebrow">Yas Nails · Agenda online</p>
+
+            <h1>Reservá tu momento.</h1>
+
+            <p>
+                Elegí el servicio, consultá las profesionales disponibles
+                y encontrá el horario que mejor se adapte a vos.
+            </p>
+        </section>
+
+
+        <!-- FILTROS -->
+        <section class="booking-card">
+
+            <h2>1. Elegí tu servicio y fecha</h2>
+
+            <div class="booking-filters">
+
+                <div class="booking-field">
+                    <label for="service-select">
+                        Servicio
+                    </label>
+
+                    <select id="service-select" required>
+                        <option value="">Cargando servicios...</option>
+                    </select>
+                </div>
+
+                <div class="booking-field">
+                    <label for="booking-date">
+                        Día del turno
+                    </label>
+
+                    <input
+                        type="date"
+                        id="booking-date"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <p class="booking-help">
+                Los horarios se muestran según la jornada de cada profesional
+                y las reservas ya registradas.
+            </p>
+
+        </section>
+
+
+        <!-- DISPONIBILIDAD -->
+        <section class="booking-card">
+
+            <h2>2. Elegí una profesional y un horario</h2>
+
+            <div
+                id="availability-results"
+                aria-live="polite"
+                aria-busy="true"
+            >
+                <p class="booking-empty">
+                    Cargando disponibilidad...
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- CONFIRMACIÓN -->
+        <section
+            id="booking-summary"
+            class="booking-card booking-summary"
+            hidden
+        >
+
+            <h2>3. Confirmá tu solicitud</h2>
+
+            <div class="booking-summary-details">
+
+                <p>
+                    <strong>Servicio:</strong>
+                    <span id="summary-service"></span>
+                </p>
+
+                <p>
+                    <strong>Profesional:</strong>
+                    <span id="summary-professional"></span>
+                </p>
+
+                <p>
+                    <strong>Fecha:</strong>
+                    <span id="summary-date"></span>
+                </p>
+
+                <p>
+                    <strong>Horario:</strong>
+                    <span id="summary-time"></span>
+                </p>
+
+                <p>
+                    <strong>Precio:</strong>
+                    <span id="summary-price"></span>
+                </p>
+
+            </div>
+
+            <label for="booking-notes">
+                Observaciones (opcional)
+            </label>
+
+            <textarea
+                id="booking-notes"
+                rows="3"
+                maxlength="1000"
+                placeholder="¿Querés comentarnos algo antes del turno?"
+            ></textarea>
+
+            <button
+                type="button"
+                id="confirm-booking"
+                class="booking-confirm-button"
+            >
+                Solicitar turno
+            </button>
+
+            <p class="booking-help">
+                La solicitud quedará pendiente hasta que sea gestionada
+                por Yas Nails.
+            </p>
+
+        </section>
+
+
+        <p
+            id="booking-message"
+            class="booking-message"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+
+        <div class="booking-login-note">
+            <p>
+                ¿Todavía no tenés una cuenta?
+                <a href="./cuenta.html">Registrate acá.</a>
+            </p>
+        </div>
+
+    </main>
+
+
+    <!-- WHATSAPP -->
+    <a
+        id="whatsapp-float"
+        href="https://wa.me/543755707681?text=Hola%2C%20quisiera%20hacer%20una%20consulta."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar a Yas Nails por WhatsApp"
+    >
+        <span>WhatsApp</span>
+    </a>
+
+
+    <footer class="booking-footer">
+        <p>© 2026 Yas Nails · Belleza y cuidado en Puerto Esperanza.</p>
+    </footer>
+
+</body>
+</html>
