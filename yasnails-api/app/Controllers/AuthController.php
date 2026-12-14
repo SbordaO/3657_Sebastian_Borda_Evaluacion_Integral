@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Controllers;
@@ -124,7 +125,6 @@ final class AuthController
             $userId = (int)$pdo->lastInsertId();
 
             $pdo->commit();
-
         } catch (\Throwable $e) {
 
             if ($pdo->inTransaction()) {
