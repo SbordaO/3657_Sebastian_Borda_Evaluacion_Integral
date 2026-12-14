@@ -432,7 +432,7 @@ La persistencia se verifica mediante una consulta en MySQL y la API se valida me
 
 ## 15.  video
 
-**Video de sustentación:** pendiente de incorporar el enlace definitivo.
+**Video de sustentación:** (https://drive.google.com/file/d/1BZ4kZQNQ7T1tJKfN2eDE_DuKbOSrBhg9/view?usp=sharing)
 
 ## 16. Estado del proyecto
 
